@@ -211,11 +211,17 @@ function vHome() {
   ${camp(C[1], 1) || ''}${rail('vistos', 'Lo último que miraste', seen)}${seen.length ? '' : '<div style="height:clamp(28px,4vw,56px)"></div>'}${camp(C[2], 2) || ''}`;
 }
 
+// Vídeos verticales con sonido: se abren a pantalla completa al tocarlos.
+const shorts = (L, id, title) => (L?.length ? `<section class="shorts dark" aria-labelledby="${id}"><div class="w"><h2 id="${id}">${esc(title)}</h2><div class="sh">${L.map((x) => `<button type="button" data-short="${esc(x.video)}" data-t="${esc(x.title)}"><img src="${src(x.image)}" alt="${esc(x.alt)}" width="720" height="1280" loading="lazy" decoding="async"><span class="pl">${icon('play')}</span><span class="tt"><strong>${esc(x.title)}</strong>${esc(x.text)}</span></button>`).join('')}</div></div></section>` : '');
+function openShort(b) {
+  const L = b.dataset, d = dialog(`<button type="button" class="icon" data-close aria-label="Cerrar vídeo">${icon('x')}</button><video src="${src(L.short)}" controls autoplay playsinline aria-label="${esc(L.t)}"></video>`, 'vshort', L.t);
+  const v = $('video', d); v.onended = () => d.close(); v.play().catch(() => {}); d.addEventListener('close', () => v.pause());
+}
 function homeVideo(s, h, C, seen) {
   const L = [...S.products].sort(byNew), duo = (c, i) => { const p = c && find(c.products?.[0]); return p ? `<section class="camp ${i % 2 ? 'light' : 'dark'}">${a('p-' + p.slug, `<img src="${src(c.image)}" alt="${esc(c.alt)}" width="1440" height="800" loading="lazy" decoding="async">`, 'class="im"')}<div class="tx"><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p><p class="big">${money(p.price)}</p>${a('p-' + p.slug, esc(c.cta), `class="btn ${i % 2 ? '' : 'white'}"`)}</div></section>` : ''; };
   return `<section class="vh1 dark"><div class="tx"><h1>${esc(h.title)}</h1><p>${esc(h.text)}</p><div class="go">${a(h.link, esc(h.cta), 'class="btn white"')}</div></div><div class="vd">${clip(h.video, h.image, h.alt)}</div></section>
   <section class="sec w" aria-labelledby="md-t"><div class="hs"><h2 id="md-t">Los modelos</h2></div><div class="grid ${L.length < 4 ? 'duo' : ''}">${L.slice(0, 12).map((p) => card(p)).join('')}</div></section>
-  ${duo(C[0], 0)}${duo(C[1], 1)}
+  ${duo(C[0], 0)}${shorts(s.shorts, 'sh-t', 'Virginia te lo cuenta')}${duo(C[1], 1)}
   <section class="steps w" aria-labelledby="st-t"><h2 id="st-t">Cómo pedir</h2><ol>${[['Elige tu talla', 'Mide tu pie con la guía si tienes dudas.'], ['Envíanos el pedido', 'La tienda prepara el mensaje y tú lo mandas por WhatsApp.'], ['Confirmamos y pagas', 'Te decimos si tu talla está en stock y te pasamos los datos de pago.'], ['Lo recibes', 'Delivery en Caracas y La Victoria, o envío al resto del país.']].map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol></section>
   <section class="enc w"><div><h2>¿No queda tu talla?</h2><p>Te la encargamos. Reservas con el ${esc(s.encargo.depositPercent)} % y llega en un mínimo de ${esc(s.encargo.minDays)} días. Si tu par está en stock, no hay anticipo.</p></div>${a('info-encargos', 'Cómo funcionan los encargos', 'class="btn ink"')}</section>${duo(C[2], 2)}`;
 }
@@ -388,6 +394,7 @@ document.addEventListener('click', (e) => {
   const t = e.target, b = (s) => t.closest(s); let x; if ((x = b('a[href^="#"]')) && x.getAttribute('href') !== location.hash) clicked = true;
   if (config.routing === 'path' && (x = b('a[href^="/"]')) && !x.target && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) { e.preventDefault(); history.pushState(null, '', x.getAttribute('href')); return render(true); }
   if (b('#skip')) { $('#app').focus(); return; } if (b('[data-menu]')) return menu(); if (b('[data-search]')) return searchPanel(); if (b('[data-cart]')) return cartDrawer(); if (b('[data-filters]')) return view.filters();
+  if ((x = b('[data-short]'))) return openShort(x);
   if ((x = b('[data-pp]'))) { const v = x.parentElement.querySelector('video'); if (v.paused) { delete v.dataset.off; v.play(); } else { v.dataset.off = 1; v.pause(); } return; }
   if ((x = b('[data-chip]'))) return view.clear(x.dataset.chip, x.dataset.val); if (b('[data-clear]')) return view.clear();
   if ((x = b('[data-hero]'))) return view.hero(+x.dataset.hero); if ((x = b('[data-dot]'))) return view.dot(+x.dataset.dot);

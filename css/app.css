@@ -177,3 +177,13 @@ h1,h2,h3,.n,.b,td,.t{overflow-wrap:anywhere}
 @media(max-width:900px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.steps ol{grid-template-columns:1fr}}
 .enc{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-block:clamp(36px,4.6vw,68px)}.enc p{margin-top:10px;max-width:56ch;color:var(--steel)}.enc>div{flex:1 1 320px}.enc .btn{margin:0 6px}
 .gal .clip{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:6/5}.clip video{width:100%;height:100%;object-fit:cover}.tv{position:relative}.tv::after{content:"";position:absolute;left:50%;top:50%;translate:-35% -50%;border:9px solid transparent;border-left:14px solid #fff;border-right:0;filter:drop-shadow(0 0 3px #0009)}
+
+/* vídeos verticales */
+.shorts{background:var(--ink);color:#fff;padding-block:clamp(36px,5vw,72px)}.camp.dark+.shorts{border-top:1px solid #ffffff24}
+.sh{display:grid;grid-template-columns:repeat(3,minmax(0,360px));justify-content:center;gap:clamp(12px,2vw,28px);margin-top:clamp(18px,2.4vw,32px)}
+.sh button{position:relative;overflow:hidden;text-align:left;color:#fff;background:#1d1410}.sh img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform 300ms}.sh button:hover img{transform:scale(1.02)}
+.sh button::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#1d1410e6)}.sh .tt{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;font-size:15px}.sh strong{display:block;font:italic 900 clamp(1.15rem,1.8vw,1.6rem)/1.05 var(--disp);margin-bottom:4px}
+.sh .pl{position:absolute;right:14px;top:14px;z-index:1;width:48px;height:48px;display:grid;place-items:center;background:#fff;color:var(--ink)}.sh .pl svg{fill:currentColor}
+@media(max-width:760px){.shorts .w{padding-right:0}.sh{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:var(--g)}.sh::-webkit-scrollbar{display:none}.sh button{flex:0 0 68%;scroll-snap-align:start}}
+dialog.vshort{border:0;padding:0;background:#000;margin:auto;width:min(100vw,calc(100dvh*9/16));max-width:none;height:auto;max-height:100dvh;aspect-ratio:9/16;overflow:hidden}dialog.vshort video{width:100%;height:100%;display:block}dialog.vshort .icon{position:absolute;right:8px;top:8px;z-index:2;background:#000a;color:#fff}
+.card .ph{outline:1px solid var(--line);outline-offset:-1px}

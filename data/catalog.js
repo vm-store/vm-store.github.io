@@ -7,10 +7,10 @@ const tallas = { 35: 0, 36: 0, 37: 0, 38: 0, 39: 0, 40: 0 };
 export const products = [
   { ...real, id: 'vm-plataforma', slug: 'plataforma-blanca', clip: 'vid/plataforma.mp4', sku: 'VM-PL01', name: 'Plataforma blanca',
     description: 'Blanca de la puntera al talón, con plataforma para darle altura a tu outfit.\n\nSe entrega con su caja.',
-    variants: [{ id: 'blanco', color: 'Blanco', family: 'blanco', hex: ['#ffffff', '#ffffff'], images: ['img/vm-plataforma.webp', 'img/vm-plataforma-b.webp'], stock: { ...tallas } }] },
+    variants: [{ id: 'blanco', color: 'Blanco', family: 'blanco', hex: ['#ffffff', '#ffffff'], images: ['img/vm-plataforma.webp', 'img/vm-plataforma-b.webp', 'img/vm-plataforma-c.webp'], stock: { ...tallas } }] },
   { ...real, id: 'vm-clasica', slug: 'clasica-blanca', clip: 'vid/clasica.mp4', sku: 'VM-CL01', name: 'Clásica blanca',
     description: 'Diseño clásico y minimalista, con un adorno brillante sobre los cordones y relieve en la suela.\n\nSe entrega con su caja.',
-    variants: [{ id: 'blanco', color: 'Blanco', family: 'blanco', hex: ['#ffffff', '#ffffff'], images: ['img/vm-clasica.webp', 'img/vm-clasica-b.webp', 'img/vm-clasica-c.webp', 'img/vm-clasica-d.webp'], stock: { ...tallas } }] },
+    variants: [{ id: 'blanco', color: 'Blanco', family: 'blanco', hex: ['#ffffff', '#ffffff'], images: ['img/vm-clasica.webp', 'img/vm-clasica-d.webp', 'img/vm-clasica-b.webp', 'img/vm-clasica-c.webp'], stock: { ...tallas } }] },
 ];
 
 export const settings = {
@@ -24,6 +24,11 @@ export const settings = {
   payMethods: ['Pago móvil', 'Transferencia en bolívares', 'Zelle', 'Banesco Panamá', 'Binance', 'Efectivo'],
   heroes: [
     { title: 'El par blanco que faltaba en tu clóset', text: 'Con plataforma o de corte clásico. En stock y con su caja.', cta: 'Ver los modelos', link: 'c-todo', image: 'img/vm-portada.webp', imageMobile: 'img/vm-portada.webp', video: 'vid/portada.mp4', alt: 'Zapatos blancos de VM STORE puestos con vaquero ancho, caminando sobre hormigón' },
+  ],
+  shorts: [
+    { title: 'Ya abrimos', text: 'La tienda online de Virginia', video: 'vid/short-tienda.mp4', image: 'img/vm-short-tienda.webp', alt: 'Virginia presenta la tienda online' },
+    { title: 'Plataforma o clásica', text: 'Así se ven puestas', video: 'vid/short-modelos.mp4', image: 'img/vm-short-modelos.webp', alt: 'Zapatos blancos clásicos puestos con vaquero' },
+    { title: 'Envíos y delivery', text: 'A toda Venezuela', video: 'vid/short-envios.mp4', image: 'img/vm-short-envios.webp', alt: 'Virginia explica los envíos y el delivery' },
   ],
   campaigns: [
     { title: 'Dale altura a tu outfit', text: 'Plataforma completa y blanco de punta a talón.', cta: 'Ver la Plataforma', link: 'p-plataforma-blanca', image: 'img/vm-campana-plataforma.webp', alt: 'Zapatos blancos de plataforma de perfil, con vaquero claro', products: ['vm-plataforma'] },
