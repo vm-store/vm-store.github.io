@@ -64,7 +64,7 @@ const usedBrands = () => [...new Set(S.products.map((p) => p.brand))].sort();
 const isNew = (p) => (Date.now() - new Date(p.createdAt)) / 864e5 < 30;
 
 function sizeButtons(p, v, sel, cls = '') {
-  return sizesOf(v).map((s) => `<button type="button" class="sz ${isEnc(p, v, s) ? 'enc ' : ''}${cls}" data-size="${esc(s)}" ${qtyFor(p, v, s) ? '' : 'disabled'} aria-pressed="${sel === s}" aria-label="Talla ${esc(s)}${isEnc(p, v, s) ? ', por encargo' : qtyFor(p, v, s) ? ', en stock' : ', agotada'}">${esc(s)}</button>`).join('');
+  return sizesOf(v).map((s) => `<button type="button" class="sz ${isEnc(p, v, s) ? 'enc ' : ''}${cls}" data-size="${esc(s)}" ${qtyFor(p, v, s) ? '' : 'disabled'} aria-pressed="${sel === s}" aria-label="Talla ${esc(s)}${p.sizesPending ? ', por confirmar' : isEnc(p, v, s) ? ', por encargo' : qtyFor(p, v, s) ? ', en stock' : ', agotada'}">${esc(s)}</button>`).join('');
 }
 
 export function card(p, vid, eager) {
